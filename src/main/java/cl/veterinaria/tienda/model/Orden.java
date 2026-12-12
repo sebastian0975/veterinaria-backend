@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+// [MODELO] Una orden (boleta) de compra. Se guarda en la tabla "boleta".
 @Entity
 @Table(name = "boleta")
 public class Orden {
@@ -21,7 +22,10 @@ public class Orden {
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
-    @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    // [MODELO] Los productos de la orden.
+    // orphanRemoval = true: si se saca un detalle de la lista, se borra de la base de datos.
+    // Sin esto, al editar una orden quedarían los productos viejos guardados.
+    @OneToMany(mappedBy = "orden", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<DetalleOrden> detalles = new ArrayList<>();
 
     public Long getId() { return id; }

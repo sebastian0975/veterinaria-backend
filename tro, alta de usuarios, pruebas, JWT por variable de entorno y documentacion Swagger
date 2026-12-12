@@ -1,0 +1,22 @@
+warning: in the working copy of 'src/main/resources/application.properties', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex db512d4..3e8ae51 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -5,11 +5,11 @@[m [mserver.error.include-message=always[m
+ # Base de datos MySQL[m
+ spring.datasource.url=jdbc:mysql://localhost:3306/tienda_fullstack?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true[m
+ spring.datasource.username=root[m
+[31m-spring.datasource.password=PON_AQUI_TU_CLAVE[m
+[31m-[m
+[32m+[m[32mspring.datasource.password=[m
+ spring.jpa.hibernate.ddl-auto=update[m
+ spring.jpa.show-sql=false[m
+ [m
+ # JWT (la expiración está en milisegundos: 1 hora)[m
+[31m-jwt.secret=veterinaria-san-marcos-clave-secreta-para-jwt-2026[m
+[31m-jwt.expiracion=3600000[m
+\ No newline at end of file[m
+[32m+[m[32m# La clave se toma de la variable de entorno JWT_SECRET. Si no existe, usa esta clave de desarrollo.[m
+[32m+[m[32mjwt.secret=${JWT_SECRET:veterinaria-san-marcos-clave-secreta-para-jwt-2026-desarrollo}[m
+[32m+[m[32mjwt.expiracion=3600000[m

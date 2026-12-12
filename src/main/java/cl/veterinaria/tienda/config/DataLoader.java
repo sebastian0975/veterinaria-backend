@@ -10,7 +10,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-// Carga los datos iniciales la primera vez que se ejecuta el backend
+// [DATOS DE PRUEBA] Se ejecuta al arrancar el backend.
+// Solo carga datos si la tabla de roles está vacía, así no los duplica en cada arranque.
 @Component
 public class DataLoader implements CommandLineRunner {
 
@@ -32,16 +33,20 @@ public class DataLoader implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (rolRepository.count() > 0) {
-            return;
+            return; // ya hay datos
         }
 
         Rol admin = crearRol("ADMIN");
         Rol vendedor = crearRol("VENDEDOR");
         Rol cliente = crearRol("CLIENTE");
 
-        crearUsuario("Administrador", "admin@vet.cl", "admin123", admin);
-        crearUsuario("Vendedor", "vendedor@vet.cl", "vendedor123", vendedor);
-        crearUsuario("Cliente", "cliente@vet.cl", "cliente123", cliente);
+        // RUN válidos (dígito verificador correcto), correos permitidos y contraseñas de 4 a 10 caracteres
+        crearUsuario("190110222", "Administrador", "Tienda", "admin@duoc.cl", "admin123",
+                "Región Metropolitana de Santiago", "Cerrillos", "Av. Principal 100", admin);
+        crearUsuario("123456785", "Vendedor", "Tienda", "vendedor@duoc.cl", "vend123",
+                "Región Metropolitana de Santiago", "Cerrillos", "Av. Principal 200", vendedor);
+        crearUsuario("135792462", "Cliente", "Prueba", "cliente@duoc.cl", "cliente123",
+                "Región Metropolitana de Santiago", "Cerrillos", "Calle Falsa 123", cliente);
 
         crearProducto("Alimento perro adulto 15kg", "Alimento seco para perros adultos", 32990, 20);
         crearProducto("Alimento gato 3kg", "Alimento seco para gatos", 12990, 15);
@@ -49,21 +54,30 @@ public class DataLoader implements CommandLineRunner {
         crearProducto("Shampoo medicado", "Para pieles sensibles", 6990, 25);
     }
 
+    // [CREAR - dato inicial] Guarda un rol
     private Rol crearRol(String nombre) {
         Rol rol = new Rol();
         rol.setNombre(nombre);
         return rolRepository.save(rol);
     }
 
-    private void crearUsuario(String nombre, String email, String password, Rol rol) {
+    // [CREAR - dato inicial] Guarda un usuario con contraseña cifrada
+    private void crearUsuario(String run, String nombre, String apellidos, String email, String password,
+                              String region, String comuna, String direccion, Rol rol) {
         Usuario usuario = new Usuario();
+        usuario.setRun(run);
         usuario.setNombre(nombre);
+        usuario.setApellidos(apellidos);
         usuario.setEmail(email);
         usuario.setPassword(passwordEncoder.encode(password));
+        usuario.setRegion(region);
+        usuario.setComuna(comuna);
+        usuario.setDireccion(direccion);
         usuario.setRol(rol);
         usuarioRepository.save(usuario);
     }
 
+    // [CREAR - dato inicial] Guarda un producto
     private void crearProducto(String nombre, String descripcion, int precio, int stock) {
         Producto producto = new Producto();
         producto.setNombre(nombre);

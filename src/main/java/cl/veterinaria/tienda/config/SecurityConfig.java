@@ -17,48 +17,60 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+// [SEGURIDAD] Reglas de acceso de la API: quién puede llamar a cada ruta.
+// Regla general: primero se permite lo público y después todo lo demás exige token.
 @Configuration
 public class SecurityConfig {
 
+    // [SEGURIDAD] Cifra las contraseñas con BCrypt (no se guardan en texto plano)
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // [SEGURIDAD] Define las reglas de cada ruta
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtFilter jwtFilter) throws Exception {
         http
+                // La API no usa cookies de sesión: cada petición lleva su token
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
+                // STATELESS: el servidor no guarda sesiones, todo está en el token
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                // Sin token válido responde 401 No autenticado
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         (request, response, ex) -> response.sendError(401, "No autenticado")))
                 .authorizeHttpRequests(auth -> auth
-                        // Swagger y autenticación son públicos
+                        // Públicas: Swagger, login, registro y ver productos
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                        // /error es necesario para que se vean los mensajes de error de la API
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
-                        // Productos: ver es público (tienda), modificar es solo del administrador
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
+
+                        // [ROL] Productos: solo ADMIN crea, edita y elimina
                         .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/v1/productos/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**").hasRole("ADMIN")
-                        // Órdenes: ver es de administrador y vendedor, comprar es de cliente y administrador
+
+                        // [ROL] Órdenes: ver lo puede ADMIN y VENDEDOR; comprar, CLIENTE y ADMIN
                         .requestMatchers(HttpMethod.GET, "/api/v1/ordenes/**").hasAnyRole("ADMIN", "VENDEDOR")
                         .requestMatchers(HttpMethod.POST, "/api/v1/ordenes").hasAnyRole("CLIENTE", "ADMIN")
-                        // Órdenes: editar y eliminar es solo del administrador
+                        // [ROL] Editar y eliminar órdenes: solo ADMIN
                         .requestMatchers(HttpMethod.PUT, "/api/v1/ordenes/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/ordenes/**").hasRole("ADMIN")
-                        // Usuarios: solo administrador
+
+                        // [ROL] Usuarios: solo ADMIN
                         .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
+
+                        // Cualquier otra ruta necesita un token válido
                         .anyRequest().authenticated())
+                // El filtro JWT revisa el token antes de que llegue a la regla de arriba
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
 
-    // Permite que el frontend (Vite) llame al backend
+    // [SEGURIDAD - CORS] Solo el frontend de Vite (puerto 5173) puede llamar a la API desde el navegador
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuracion = new CorsConfiguration();

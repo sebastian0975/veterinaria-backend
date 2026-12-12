@@ -16,6 +16,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 import java.util.List;
 
+// [SERVICIO] Lógica de negocio de las órdenes: total, stock y detalles.
+// @Transactional: si algo falla a la mitad, se deshacen todos los cambios (no quedan datos a medias).
 @Service
 public class OrdenService {
 
@@ -31,16 +33,18 @@ public class OrdenService {
         this.usuarioRepository = usuarioRepository;
     }
 
+    // [LEER - lista] Devuelve todas las órdenes
     public List<Orden> listar() {
         return ordenRepository.findAll();
     }
 
+    // [LEER - uno] Busca una orden por id. Si no existe, responde 404.
     public Orden buscar(Long id) {
         return ordenRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Orden no encontrada"));
     }
 
-    // Crea la orden, calcula el total y descuenta el stock
+    // [CREAR] Crea la orden para el usuario que compra, calcula el total y descuenta el stock.
     @Transactional
     public Orden crear(String email, List<ItemOrden> items) {
         Usuario usuario = usuarioRepository.findByEmail(email)
@@ -49,26 +53,27 @@ public class OrdenService {
         Orden orden = new Orden();
         orden.setUsuario(usuario);
         orden.setFecha(LocalDateTime.now());
+        orden.setTotal(agregarItems(orden, items));
 
-        int total = agregarItems(orden, items);
-        orden.setTotal(total);
         return ordenRepository.save(orden);
     }
 
-    // Cambia los productos de una orden: primero devuelve el stock anterior y luego aplica los nuevos
+    // [ACTUALIZAR] Reemplaza los productos de una orden.
+    // Paso 1: devuelve el stock de los productos antiguos.
+    // Paso 2: quita los detalles antiguos (orphanRemoval los borra de la base).
+    // Paso 3: aplica los productos nuevos, descuenta su stock y recalcula el total.
     @Transactional
     public Orden actualizar(Long id, List<ItemOrden> items) {
         Orden orden = buscar(id);
 
         devolverStock(orden);
         orden.getDetalles().clear();
+        orden.setTotal(agregarItems(orden, items));
 
-        int total = agregarItems(orden, items);
-        orden.setTotal(total);
         return ordenRepository.save(orden);
     }
 
-    // Borra la orden y devuelve el stock de sus productos
+    // [ELIMINAR] Devuelve el stock de la orden y luego la borra (sus detalles se borran juntos)
     @Transactional
     public void eliminar(Long id) {
         Orden orden = buscar(id);
@@ -76,7 +81,8 @@ public class OrdenService {
         ordenRepository.delete(orden);
     }
 
-    // Revisa los items, descuenta el stock y agrega los detalles a la orden. Devuelve el total.
+    // [VALIDAR + CALCULAR] Revisa cada producto, descuenta stock, crea el detalle y suma el total.
+    // Devuelve el total de la orden.
     private int agregarItems(Orden orden, List<ItemOrden> items) {
         if (items == null || items.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La orden no tiene productos");
@@ -97,9 +103,11 @@ public class OrdenService {
                         "Stock insuficiente para " + producto.getNombre());
             }
 
+            // Descuento de stock
             producto.setStock(producto.getStock() - item.cantidad());
             productoRepository.save(producto);
 
+            // Se guarda el precio actual en el detalle para que el historial no cambie después
             DetalleOrden detalle = new DetalleOrden();
             detalle.setOrden(orden);
             detalle.setProducto(producto);
@@ -113,7 +121,7 @@ public class OrdenService {
         return total;
     }
 
-    // Suma al stock la cantidad de cada producto de la orden
+    // [VALIDAR - devolver stock] Suma otra vez al stock la cantidad de cada detalle de la orden
     private void devolverStock(Orden orden) {
         for (DetalleOrden detalle : orden.getDetalles()) {
             Producto producto = detalle.getProducto();
