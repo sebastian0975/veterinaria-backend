@@ -1,3 +1,16 @@
+// ============ QUÉ ES ============
+// Lógica de negocio de los usuarios.
+// ============ SE COMUNICA CON ============
+// Recibe de: AuthService, UsuarioController
+// Llama a:   MySQL (a través de los repositorios), Rol, RolRepository, Usuario, UsuarioRepository,
+//            UsuarioRequest, Validaciones
+// ============ DÓNDE ESTÁ ============
+// listar() / buscar()  -> leer
+// crear()   -> valida, cifra la contraseña y guarda
+// actualizar() -> cambia los datos personales
+// eliminar() -> borra el usuario
+// validarCreacion() / validarEdicion() -> reglas
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.dto.UsuarioRequest;
@@ -12,6 +25,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.List;
 
 // [SERVICIO] Lógica de negocio de los usuarios.
@@ -65,6 +79,7 @@ public class UsuarioService {
         usuario.setRegion(datos.region());
         usuario.setComuna(datos.comuna());
         usuario.setDireccion(datos.direccion());
+        usuario.setFechaNacimiento(datos.fechaNacimiento());
         usuario.setRol(rol);
 
         return usuarioRepository.save(usuario);
@@ -81,6 +96,7 @@ public class UsuarioService {
         usuario.setRegion(datos.getRegion());
         usuario.setComuna(datos.getComuna());
         usuario.setDireccion(datos.getDireccion());
+        usuario.setFechaNacimiento(datos.getFechaNacimiento());
 
         try {
             return usuarioRepository.save(usuario);
@@ -103,6 +119,7 @@ public class UsuarioService {
 
     // [VALIDAR - crear] Reglas de todos los datos al crear un usuario
     private void validarCreacion(UsuarioRequest datos) {
+        validarFechaNacimiento(datos.fechaNacimiento());
         Validaciones.runValido(datos.run());
         validarDatosPersonales(datos.nombre(), datos.apellidos(), datos.email(),
                 datos.region(), datos.comuna(), datos.direccion());
@@ -112,11 +129,19 @@ public class UsuarioService {
 
     // [VALIDAR - editar] Reglas de los datos personales al editar
     private void validarEdicion(Usuario datos) {
+        validarFechaNacimiento(datos.getFechaNacimiento());
         validarDatosPersonales(datos.getNombre(), datos.getApellidos(), datos.getEmail(),
                 datos.getRegion(), datos.getComuna(), datos.getDireccion());
     }
 
     // [VALIDAR] Reglas que comparten el alta y la edición
+    // [VALIDAR] La fecha de nacimiento es opcional, pero si viene no puede ser futura
+    private void validarFechaNacimiento(LocalDate fecha) {
+        if (fecha != null && fecha.isAfter(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de nacimiento no puede ser futura");
+        }
+    }
+
     private void validarDatosPersonales(String nombre, String apellidos, String email,
                                         String region, String comuna, String direccion) {
         Validaciones.obligatorio(nombre, "El nombre");

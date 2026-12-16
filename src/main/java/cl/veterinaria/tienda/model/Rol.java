@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Modelo: tabla "roles" (ADMIN, VENDEDOR, CLIENTE).
+// ============ SE COMUNICA CON ============
+// Recibe de: DataLoader, RolRepository, Usuario, UsuarioService
+// Llama a:   MySQL (tabla roles)
+// ============ DÓNDE ESTÁ ============
+// campos: id y nombre (único)
+
 package cl.veterinaria.tienda.model;
 
 import jakarta.persistence.*;

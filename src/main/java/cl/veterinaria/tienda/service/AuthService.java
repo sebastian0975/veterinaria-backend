@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Lógica de inicio de sesión, registro y renovación del token.
+// ============ SE COMUNICA CON ============
+// Recibe de: AuthController
+// Llama a:   AuthResponse, JwtUtil, LoginRequest, RegistroRequest, Usuario, UsuarioRepository,
+//            UsuarioRequest, UsuarioService, Validaciones
+// ============ DÓNDE ESTÁ ============
+// registrar() -> crea la cuenta siempre como CLIENTE
+// login()     -> compara la contraseña con BCrypt y entrega el token
+// renovar()   -> entrega un token nuevo
+// crearRespuesta() -> arma token, nombre, correo y rol
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.dto.AuthResponse;
@@ -36,7 +48,7 @@ public class AuthService {
     public AuthResponse registrar(RegistroRequest datos) {
         UsuarioRequest pedido = new UsuarioRequest(
                 datos.run(), datos.nombre(), datos.apellidos(), datos.email(), datos.password(),
-                datos.region(), datos.comuna(), datos.direccion(), "CLIENTE");
+                datos.region(), datos.comuna(), datos.direccion(), "CLIENTE", datos.fechaNacimiento());
 
         Usuario usuario = usuarioService.crear(pedido);
         return crearRespuesta(usuario);

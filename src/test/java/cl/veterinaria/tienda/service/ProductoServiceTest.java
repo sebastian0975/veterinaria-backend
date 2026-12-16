@@ -1,5 +1,18 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (JUnit + Mockito) de ProductoService.
+// ============ SE COMUNICA CON ============
+// Recibe de: Maven (mvn test)
+// Llama a:   ProductoService, Categoria, Producto, ProductoRepository
+// ============ DÓNDE ESTÁ ============
+// @Test crearConPrecioNegativoLanzaError()
+// @Test crearGuardaUnProductoValido()
+// @Test eliminarProductoEnOrdenLanzaConflicto()
+// @Test crearSinCodigoLanzaError()
+// @Test crearSinCategoriaLanzaError()
+
 package cl.veterinaria.tienda.service;
 
+import cl.veterinaria.tienda.model.Categoria;
 import cl.veterinaria.tienda.model.Producto;
 import cl.veterinaria.tienda.repository.ProductoRepository;
 import org.junit.jupiter.api.Test;
@@ -36,9 +49,11 @@ class ProductoServiceTest {
     void crearConPrecioNegativoLanzaError() {
         // PREPARAR
         Producto producto = new Producto();
+        producto.setCodigo("COL001");
         producto.setNombre("Collar");
         producto.setPrecio(-1);
         producto.setStock(5);
+        producto.setCategoria(categoria());
 
         // EJECUTAR y COMPROBAR
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
@@ -51,9 +66,11 @@ class ProductoServiceTest {
     @Test
     void crearGuardaUnProductoValido() {
         Producto producto = new Producto();
+        producto.setCodigo("COL001");
         producto.setNombre("Collar");
         producto.setPrecio(5990);
         producto.setStock(10);
+        producto.setCategoria(categoria());
 
         when(productoRepository.save(any(Producto.class))).thenReturn(producto);
 
@@ -78,5 +95,43 @@ class ProductoServiceTest {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
                 () -> productoService.eliminar(3L));
         assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
+    }
+
+    // [PRUEBA - VALIDAR] Un producto sin código se rechaza con 400
+    @Test
+    void crearSinCodigoLanzaError() {
+        Producto producto = new Producto();
+        producto.setNombre("Collar");
+        producto.setPrecio(5990);
+        producto.setStock(10);
+        producto.setCategoria(categoria());
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> productoService.crear(producto));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(productoRepository, never()).save(any(Producto.class));
+    }
+
+    // [PRUEBA - VALIDAR] Un producto sin categoría se rechaza con 400
+    @Test
+    void crearSinCategoriaLanzaError() {
+        Producto producto = new Producto();
+        producto.setCodigo("COL001");
+        producto.setNombre("Collar");
+        producto.setPrecio(5990);
+        producto.setStock(10);
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> productoService.crear(producto));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        verify(productoRepository, never()).save(any(Producto.class));
+    }
+
+    // Crea una categoría de ejemplo para los productos de las pruebas
+    private Categoria categoria() {
+        Categoria categoria = new Categoria();
+        categoria.setId(1L);
+        categoria.setNombre("Accesorios");
+        return categoria;
     }
 }

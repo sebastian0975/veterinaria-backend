@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Reglas de validación reutilizables del servidor (lanzan error 400).
+// ============ SE COMUNICA CON ============
+// Recibe de: AuthService, ProductoService, UsuarioService
+// Llama a:   nadie (solo guarda datos)
+// ============ DÓNDE ESTÁ ============
+// obligatorio, maximo, rangoLargo, noNegativo -> reglas básicas
+// correoPermitido() -> dominio permitido
+// runValido() / esRunValido() / calcularDigitoVerificador() -> RUN
+
 package cl.veterinaria.tienda.util;
 
 import org.springframework.http.HttpStatus;
@@ -41,6 +51,13 @@ public class Validaciones {
 
     // [VALIDAR] Un número no puede ser negativo
     public static void noNegativo(int valor, String campo) {
+        if (valor < 0) {
+            throw error(campo + " no puede ser negativo");
+        }
+    }
+
+    // [VALIDAR] Un precio con decimales no puede ser negativo
+    public static void noNegativo(double valor, String campo) {
         if (valor < 0) {
             throw error(campo + " no puede ser negativo");
         }

@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Configuración de Swagger: documenta la API y permite pegar el token JWT.
+// ============ SE COMUNICA CON ============
+// Recibe de: Swagger (/swagger-ui/index.html)
+// Llama a:   nadie (solo guarda datos)
+// ============ DÓNDE ESTÁ ============
+// @OpenAPIDefinition / @SecurityScheme -> título y botón Authorize
+
 package cl.veterinaria.tienda.config;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;

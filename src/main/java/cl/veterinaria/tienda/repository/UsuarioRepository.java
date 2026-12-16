@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Repositorio: lee y guarda usuarios.
+// ============ SE COMUNICA CON ============
+// Recibe de: AuthService, DataLoader, OrdenService, UsuarioService
+// Llama a:   MySQL (tabla usuario), Usuario
+// ============ DÓNDE ESTÁ ============
+// findByEmail() -> busca por correo (login)
+// findByRun()   -> busca por RUN (evita repetidos)
+
 package cl.veterinaria.tienda.repository;
 
 import cl.veterinaria.tienda.model.Usuario;

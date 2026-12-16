@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Rutas de /api/v1/ordenes (compras).
+// ============ SE COMUNICA CON ============
+// Recibe de: frontend (services/api.js)
+// Llama a:   Orden, OrdenRequest, OrdenService
+// ============ DÓNDE ESTÁ ============
+// listar() / buscar() -> GET (ADMIN y VENDEDOR)
+// crear()      -> POST (CLIENTE y ADMIN); el token dice quién compra
+// actualizar() -> PUT /{id} (solo ADMIN)
+// eliminar()   -> DELETE /{id} (solo ADMIN)
+
 package cl.veterinaria.tienda.controller;
 
 import cl.veterinaria.tienda.dto.OrdenRequest;

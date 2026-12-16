@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (JUnit + Mockito) de Validaciones.
+// ============ SE COMUNICA CON ============
+// Recibe de: Maven (mvn test)
+// Llama a:   Validaciones
+// ============ DÓNDE ESTÁ ============
+// @Test correoConDominioPermitidoEsValido()
+// @Test correoConOtroDominioNoEsValido()
+// @Test contrasenaFueraDeRangoNoEsValida()
+// @Test runConDigitoVerificadorCorrectoEsValido()
+// @Test runInvalidoSeRechaza()
+
 package cl.veterinaria.tienda.util;
 
 import org.junit.jupiter.api.Test;
@@ -46,5 +58,12 @@ class ValidacionesTest {
         assertThrows(ResponseStatusException.class, () -> Validaciones.runValido("190110223"));
         assertThrows(ResponseStatusException.class, () -> Validaciones.runValido("19.011.022-2"));
         assertThrows(ResponseStatusException.class, () -> Validaciones.runValido("12"));
+    }
+
+    // [PRUEBA - VALIDAR] Un precio con decimales negativo se rechaza; uno con decimales válido se acepta
+    @Test
+    void precioConDecimalesSeValidaSinNegativos() {
+        assertDoesNotThrow(() -> Validaciones.noNegativo(4990.5, "El precio"));
+        assertThrows(ResponseStatusException.class, () -> Validaciones.noNegativo(-0.5, "El precio"));
     }
 }

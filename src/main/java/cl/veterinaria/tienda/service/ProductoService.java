@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Lógica de negocio de los productos.
+// ============ SE COMUNICA CON ============
+// Recibe de: ProductoController
+// Llama a:   MySQL (a través del repositorio), Producto, ProductoRepository, Validaciones
+// ============ DÓNDE ESTÁ ============
+// listar() / buscar()  -> leer
+// crear()   -> valida y guarda
+// actualizar() -> cambia los datos
+// eliminar() -> borra (409 si está en una orden)
+// validar() -> reglas del producto
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.model.Producto;
@@ -44,10 +56,13 @@ public class ProductoService {
         validar(datos);
         Producto producto = buscar(id);
 
+        producto.setCodigo(datos.getCodigo());
         producto.setNombre(datos.getNombre());
         producto.setDescripcion(datos.getDescripcion());
         producto.setPrecio(datos.getPrecio());
         producto.setStock(datos.getStock());
+        producto.setStockCritico(datos.getStockCritico());
+        producto.setCategoria(datos.getCategoria());
         producto.setImagen(datos.getImagen());
 
         return productoRepository.save(producto);
@@ -68,10 +83,16 @@ public class ProductoService {
 
     // [VALIDAR] Reglas de negocio del producto
     private void validar(Producto producto) {
+        Validaciones.obligatorio(producto.getCodigo(), "El código");
+        Validaciones.rangoLargo(producto.getCodigo(), 3, 50, "El código");
         Validaciones.obligatorio(producto.getNombre(), "El nombre");
         Validaciones.maximo(producto.getNombre(), 100, "El nombre");
         Validaciones.maximo(producto.getDescripcion(), 500, "La descripción");
         Validaciones.noNegativo(producto.getPrecio(), "El precio");
         Validaciones.noNegativo(producto.getStock(), "El stock");
+        Validaciones.noNegativo(producto.getStockCritico(), "El stock crítico");
+        if (producto.getCategoria() == null || producto.getCategoria().getId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La categoría es obligatoria");
+        }
     }
 }

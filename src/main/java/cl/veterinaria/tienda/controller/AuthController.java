@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Rutas de /api/v1/auth: login, registro y renovación del token.
+// ============ SE COMUNICA CON ============
+// Recibe de: frontend (services/api.js)
+// Llama a:   AuthResponse, AuthService, LoginRequest, RegistroRequest
+// ============ DÓNDE ESTÁ ============
+// login()    -> POST /login (pública)
+// registro() -> POST /registro (pública)
+// renovar()  -> POST /renovar (necesita token)
+
 package cl.veterinaria.tienda.controller;
 
 import cl.veterinaria.tienda.dto.AuthResponse;

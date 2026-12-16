@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (JUnit + Mockito) de OrdenService.
+// ============ SE COMUNICA CON ============
+// Recibe de: Maven (mvn test)
+// Llama a:   OrdenService, DetalleOrden, ItemOrden, Orden, OrdenRepository, Producto,
+//            ProductoRepository, Usuario, UsuarioRepository
+// ============ DÓNDE ESTÁ ============
+// @Test crearCalculaTotalYDescuentaStock()
+// @Test crearConStockInsuficienteLanzaErrorYNoGuarda()
+// @Test eliminarDevuelveElStock()
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.dto.ItemOrden;

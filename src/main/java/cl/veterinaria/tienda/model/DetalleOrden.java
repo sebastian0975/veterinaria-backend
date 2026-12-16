@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Modelo: tabla "detalle_boleta" (un producto dentro de una compra).
+// ============ SE COMUNICA CON ============
+// Recibe de: Orden, OrdenService
+// Llama a:   MySQL (tabla detalle_boleta), Orden, Producto
+// ============ DÓNDE ESTÁ ============
+// campos: cantidad y precioUnitario
+// @ManyToOne orden y producto -> a qué compra y producto pertenece
+
 package cl.veterinaria.tienda.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -22,7 +31,7 @@ public class DetalleOrden {
 
     private int cantidad;
 
-    private int precioUnitario;
+    private double precioUnitario;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -32,6 +41,6 @@ public class DetalleOrden {
     public void setProducto(Producto producto) { this.producto = producto; }
     public int getCantidad() { return cantidad; }
     public void setCantidad(int cantidad) { this.cantidad = cantidad; }
-    public int getPrecioUnitario() { return precioUnitario; }
-    public void setPrecioUnitario(int precioUnitario) { this.precioUnitario = precioUnitario; }
+    public double getPrecioUnitario() { return precioUnitario; }
+    public void setPrecioUnitario(double precioUnitario) { this.precioUnitario = precioUnitario; }
 }

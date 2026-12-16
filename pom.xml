@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============ QUÉ ES ============
+  Maven: lista las librerías del backend (Spring Boot, JPA, Security, MySQL, JWT, Swagger).
+  ============ SE COMUNICA CON ============
+  Recibe de: mvn test / mvn spring-boot:run
+  Llama a:   Maven Central (descarga las dependencias)
+  ============ DÓNDE ESTÁ ============
+  spring-boot-starter-web      -> API REST
+  spring-boot-starter-data-jpa -> repositorios y entidades
+  spring-boot-starter-security -> seguridad
+  mysql-connector-j            -> conexión a MySQL
+  jjwt-*                       -> tokens JWT
+  springdoc-openapi            -> Swagger
+  spring-boot-starter-test     -> pruebas
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">

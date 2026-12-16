@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Seguridad: quién puede entrar a cada ruta, cifrado de contraseñas y CORS.
+// ============ SE COMUNICA CON ============
+// Recibe de: Spring Security (cada petición HTTP)
+// Llama a:   JwtFilter
+// ============ DÓNDE ESTÁ ============
+// passwordEncoder()  -> BCrypt cifra las contraseñas
+// filterChain()      -> reglas por ruta y por rol (ADMIN, VENDEDOR, CLIENTE)
+// corsConfigurationSource() -> CORS: solo http://localhost:5173 puede llamar a la API
+
 package cl.veterinaria.tienda.config;
 
 import cl.veterinaria.tienda.security.JwtFilter;
@@ -41,11 +51,12 @@ public class SecurityConfig {
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         (request, response, ex) -> response.sendError(401, "No autenticado")))
                 .authorizeHttpRequests(auth -> auth
-                        // Públicas: Swagger, login, registro y ver productos
+                        // Públicas: Swagger, login, registro, ver productos y ver categorías
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
 
                         // [ROL] Productos: solo ADMIN crea, edita y elimina
                         .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole("ADMIN")

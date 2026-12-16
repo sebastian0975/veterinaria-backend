@@ -1,3 +1,17 @@
+// ============ QUÉ ES ============
+// Lógica de negocio de las compras: calcula el total y descuenta el stock.
+// ============ SE COMUNICA CON ============
+// Recibe de: OrdenController
+// Llama a:   MySQL (a través de los repositorios), DetalleOrden, ItemOrden, Orden, OrdenRepository,
+//            Producto, ProductoRepository, Usuario, UsuarioRepository
+// ============ DÓNDE ESTÁ ============
+// listar() / buscar() -> leer
+// crear()        -> @Transactional: crea la orden de la compra
+// agregarItems() -> valida stock, descuenta stock, crea detalles y suma el total
+// actualizar()   -> devuelve el stock viejo y aplica los productos nuevos
+// eliminar()     -> devuelve el stock y borra la orden
+// devolverStock() -> suma de nuevo el stock de cada detalle
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.dto.ItemOrden;
@@ -83,12 +97,12 @@ public class OrdenService {
 
     // [VALIDAR + CALCULAR] Revisa cada producto, descuenta stock, crea el detalle y suma el total.
     // Devuelve el total de la orden.
-    private int agregarItems(Orden orden, List<ItemOrden> items) {
+    private double agregarItems(Orden orden, List<ItemOrden> items) {
         if (items == null || items.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La orden no tiene productos");
         }
 
-        int total = 0;
+        double total = 0;
 
         for (ItemOrden item : items) {
             if (item.productoId() == null || item.cantidad() <= 0) {

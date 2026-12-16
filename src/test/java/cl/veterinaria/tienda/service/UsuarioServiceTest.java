@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (JUnit + Mockito) de UsuarioService.
+// ============ SE COMUNICA CON ============
+// Recibe de: Maven (mvn test)
+// Llama a:   UsuarioService, Rol, RolRepository, Usuario, UsuarioRepository, UsuarioRequest
+// ============ DÓNDE ESTÁ ============
+// @Test crearUsuarioConRolElegido()
+// @Test crearConRunInvalidoLanzaErrorYNoGuarda()
+
 package cl.veterinaria.tienda.service;
 
 import cl.veterinaria.tienda.dto.UsuarioRequest;
@@ -13,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,7 +62,7 @@ class UsuarioServiceTest {
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
 
         UsuarioRequest pedido = new UsuarioRequest("123456785", "Ana", "Perez", "ana@duoc.cl", "vend123",
-                "Región Metropolitana de Santiago", "Cerrillos", "Calle 1", "VENDEDOR");
+                "Región Metropolitana de Santiago", "Cerrillos", "Calle 1", "VENDEDOR", null);
 
         // EJECUTAR
         Usuario creado = usuarioService.crear(pedido);
@@ -66,9 +76,19 @@ class UsuarioServiceTest {
     @Test
     void crearConRunInvalidoLanzaErrorYNoGuarda() {
         UsuarioRequest pedido = new UsuarioRequest("190110223", "Ana", "Perez", "ana@duoc.cl", "vend123",
-                "Región Metropolitana de Santiago", "Cerrillos", "Calle 1", "VENDEDOR");
+                "Región Metropolitana de Santiago", "Cerrillos", "Calle 1", "VENDEDOR", null);
 
         assertThrows(ResponseStatusException.class, () -> usuarioService.crear(pedido));
         verify(usuarioRepository, never()).save(any(Usuario.class));
+    }
+
+    // [PRUEBA - VALIDAR] La fecha de nacimiento no puede ser futura
+    @Test
+    void fechaNacimientoFuturaLanzaError() {
+        UsuarioRequest pedido = new UsuarioRequest("123456785", "Ana", "Perez", "ana@duoc.cl", "vend123",
+                "Región Metropolitana de Santiago", "Cerrillos", "Calle 1", "VENDEDOR",
+                LocalDate.now().plusDays(10));
+
+        assertThrows(ResponseStatusException.class, () -> usuarioService.crear(pedido));
     }
 }

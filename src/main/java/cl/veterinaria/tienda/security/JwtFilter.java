@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Filtro que revisa el token JWT de cada petición y deja al usuario con su rol.
+// ============ SE COMUNICA CON ============
+// Recibe de: cada petición HTTP (lo registra SecurityConfig), SecurityConfig
+// Llama a:   JwtUtil
+// ============ DÓNDE ESTÁ ============
+// doFilterInternal() -> lee Authorization: Bearer, valida el token y autentica
+
 package cl.veterinaria.tienda.security;
 
 import io.jsonwebtoken.Claims;

@@ -1,3 +1,14 @@
+// ============ QUÉ ES ============
+// Rutas de /api/v1/usuarios (CRUD de usuarios, solo ADMIN).
+// ============ SE COMUNICA CON ============
+// Recibe de: frontend (services/api.js)
+// Llama a:   Usuario, UsuarioRequest, UsuarioService
+// ============ DÓNDE ESTÁ ============
+// listar() / buscar() -> GET
+// crear()      -> POST
+// actualizar() -> PUT /{id}
+// eliminar()   -> DELETE /{id}
+
 package cl.veterinaria.tienda.controller;
 
 import cl.veterinaria.tienda.dto.UsuarioRequest;

@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Pruebas unitarias (JUnit + Mockito) de JwtUtil.
+// ============ SE COMUNICA CON ============
+// Recibe de: Maven (mvn test)
+// Llama a:   JwtUtil
+// ============ DÓNDE ESTÁ ============
+// @Test tokenGuardaCorreoYRol()
+// @Test tokenVencidoSeRechaza()
+
 package cl.veterinaria.tienda.security;
 
 import io.jsonwebtoken.Claims;

@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Arranque del backend (Spring Boot).
+// ============ SE COMUNICA CON ============
+// Recibe de: la consola (mvn spring-boot:run)
+// Llama a:   todo el proyecto (Spring lo busca solo)
+// ============ DÓNDE ESTÁ ============
+// main() -> SpringApplication.run: levanta el servidor en el puerto 8080
+
 package cl.veterinaria.tienda;
 
 import org.springframework.boot.SpringApplication;

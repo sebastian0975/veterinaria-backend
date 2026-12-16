@@ -1,3 +1,15 @@
+// ============ QUÉ ES ============
+// Rutas de /api/v1/productos (CRUD de productos).
+// ============ SE COMUNICA CON ============
+// Recibe de: frontend (services/api.js)
+// Llama a:   Producto, ProductoService
+// ============ DÓNDE ESTÁ ============
+// listar()     -> GET    (pública)
+// buscar()     -> GET /{id} (pública)
+// crear()      -> POST   (solo ADMIN)
+// actualizar() -> PUT /{id} (solo ADMIN)
+// eliminar()   -> DELETE /{id} (solo ADMIN)
+
 package cl.veterinaria.tienda.controller;
 
 import cl.veterinaria.tienda.model.Producto;

@@ -1,3 +1,12 @@
+// ============ QUÉ ES ============
+// Crea y verifica los tokens JWT.
+// ============ SE COMUNICA CON ============
+// Recibe de: AuthService, JwtFilter
+// Llama a:   application.properties (jwt.secret y jwt.expiracion)
+// ============ DÓNDE ESTÁ ============
+// generarToken()  -> token con correo, rol y fecha de expiración
+// obtenerClaims() -> verifica la firma y la fecha; si no sirve, lanza error
+
 package cl.veterinaria.tienda.security;
 
 import io.jsonwebtoken.Claims;

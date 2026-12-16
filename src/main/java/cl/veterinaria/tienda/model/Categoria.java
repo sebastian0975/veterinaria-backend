@@ -1,3 +1,11 @@
+// ============ QUÉ ES ============
+// Modelo: tabla "categoria".
+// ============ SE COMUNICA CON ============
+// Recibe de: CategoriaController, CategoriaRepository, DataLoader, Producto
+// Llama a:   MySQL (tabla categoria)
+// ============ DÓNDE ESTÁ ============
+// campos: id y nombre (único)
+
 package cl.veterinaria.tienda.model;
 
 import jakarta.persistence.*;

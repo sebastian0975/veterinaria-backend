@@ -1,7 +1,9 @@
 package cl.veterinaria.tienda.dto;
 
-// [DTO] Datos para crear un usuario.
-// Lo usa el registro (rol CLIENTE) y el administrador (elige el rol).
+import java.time.LocalDate;
+
+// [DTO] Datos para crear un usuario. Lo usa el registro (rol CLIENTE) y el administrador (elige el rol).
+// fechaNacimiento es opcional.
 public record UsuarioRequest(
         String run,
         String nombre,
@@ -11,6 +13,7 @@ public record UsuarioRequest(
         String region,
         String comuna,
         String direccion,
-        String rol
+        String rol,
+        LocalDate fechaNacimiento
 ) {
 }

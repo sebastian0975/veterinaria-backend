@@ -1,3 +1,13 @@
+// ============ QUÉ ES ============
+// Modelo: tabla "boleta" (una compra).
+// ============ SE COMUNICA CON ============
+// Recibe de: DetalleOrden, OrdenController, OrdenRepository, OrdenService
+// Llama a:   MySQL (tabla boleta), DetalleOrden, Usuario
+// ============ DÓNDE ESTÁ ============
+// campos: fecha y total
+// @ManyToOne usuario -> quién compró
+// @OneToMany detalles -> productos de la compra (orphanRemoval)
+
 package cl.veterinaria.tienda.model;
 
 import jakarta.persistence.*;
@@ -16,7 +26,7 @@ public class Orden {
 
     private LocalDateTime fecha;
 
-    private int total;
+    private double total;
 
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
@@ -32,8 +42,8 @@ public class Orden {
     public void setId(Long id) { this.id = id; }
     public LocalDateTime getFecha() { return fecha; }
     public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
-    public int getTotal() { return total; }
-    public void setTotal(int total) { this.total = total; }
+    public double getTotal() { return total; }
+    public void setTotal(double total) { this.total = total; }
     public Usuario getUsuario() { return usuario; }
     public void setUsuario(Usuario usuario) { this.usuario = usuario; }
     public List<DetalleOrden> getDetalles() { return detalles; }
