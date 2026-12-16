@@ -6,7 +6,7 @@
 
 # 
 
-# \## Tecnologias
+# \## Tecnologías
 
 # 
 
@@ -24,7 +24,7 @@
 
 # 
 
-# \## Como ejecutarlo
+# \## Cómo ejecutarlo
 
 # 
 
@@ -70,9 +70,9 @@
 
 # \- Productos: GET, POST, PUT y DELETE en /productos
 
-# \- Categorias: GET en /categorias
+# \- Categorías: GET en /categorias
 
-# \- Ordenes: GET, POST, PUT y DELETE en /ordenes
+# \- Órdenes: GET, POST, PUT y DELETE en /ordenes
 
 # \- Usuarios: GET, POST, PUT y DELETE en /usuarios
 
