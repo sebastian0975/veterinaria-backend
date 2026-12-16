@@ -1,57 +1,150 @@
-# Veterinaria San Marcos - Backend
+# \# Veterinaria San Marcos - Backend
 
-Este es el backend de la tienda online de la veterinaria. Lo hice con Spring Boot y MySQL para la Evaluación 3 de Desarrollo Fullstack II.
+# 
 
-## Qué usa
+# Backend de la tienda online de Veterinaria San Marcos. Está hecho con Spring Boot, MySQL y JWT. Tiene una API REST con CRUD, documentada en Swagger, y control de acceso por roles.
 
-- Java 17
-- Spring Boot 3.3.5
-- MySQL 8
-- JWT para el inicio de sesión
-- Swagger para documentar la API
+# 
 
-## Antes de ejecutar
+# \## Tecnologias
 
-1. Tener MySQL encendido.
-2. Escribir la clave de root en la variable de entorno `DB_PASSWORD`
-   (o cambiar esta línea de `src/main/resources/application.properties`):
+# 
 
-spring.datasource.password=
+# \- Java 17
 
-No subas tu clave a GitHub.
+# \- Spring Boot 3.3.5
 
-## Cómo ejecutarlo
+# \- Spring Security con JWT
 
-Desde la carpeta del proyecto:
+# \- Spring Data JPA con MySQL 8
 
-mvn spring-boot:run
+# \- springdoc (Swagger)
 
-Cuando aparezca `Started TiendaApplication`, el backend está funcionando en `http://localhost:8080`.
+# \- JUnit 5 y Mockito para las pruebas
 
-La base `tienda_fullstack` se crea sola la primera vez, y las tablas y los datos de prueba también.
-Si ya tenías la base de una versión anterior, bórrala (`DROP DATABASE tienda_fullstack;`) para que se carguen
-los productos nuevos con código y categoría.
+# 
 
-## Ver los endpoints
+# \## Como ejecutarlo
 
-Entrar a `http://localhost:8080/swagger-ui/index.html`.
+# 
 
-## Usuarios para probar
+# 1\. Tener MySQL corriendo en el puerto 3306.
 
-| Rol      | Correo           | Clave      |
-|----------|------------------|------------|
-| Admin    | admin@duoc.cl    | admin123   |
-| Vendedor | vendedor@duoc.cl | vend123    |
-| Cliente  | cliente@duoc.cl  | cliente123 |
+# 2\. Poner la clave de MySQL en la variable de entorno DB\_PASSWORD. En IntelliJ: Run, Edit Configurations, Environment variables, y agregar DB\_PASSWORD=mi\_clave.
 
-## Rutas principales
+# 3\. Opcional: poner una clave para el JWT en la variable JWT\_SECRET. Si no existe, se usa una clave de desarrollo.
 
-- `/api/v1/auth`: login, registro y renovar token.
-- `/api/v1/productos`: ver productos (público) y crear, editar o eliminar (solo admin).
-- `/api/v1/categorias`: ver las categorías (público).
-- `/api/v1/ordenes`: crear órdenes (cliente y admin), ver órdenes (admin y vendedor), editar y eliminar (solo admin).
-- `/api/v1/usuarios`: ver, crear, editar y eliminar usuarios (solo admin).
+# 4\. Ejecutar la clase TiendaApplication.
 
-## Pruebas
+# 
 
-mvn test
+# La primera vez que arranca, crea sola la base tienda\_fullstack con sus tablas, roles, usuarios y productos de prueba. Si ya tenías la base de antes, bórrala con DROP DATABASE tienda\_fullstack; para que se creen los datos nuevos.
+
+# 
+
+# \## Usuarios de prueba
+
+# 
+
+# | Rol | Correo | Clave |
+
+# |---|---|---|
+
+# | Administrador | admin@duoc.cl | admin123 |
+
+# | Vendedor | vendedor@duoc.cl | vend123 |
+
+# | Cliente | cliente@duoc.cl | cliente123 |
+
+# 
+
+# \## Endpoints
+
+# 
+
+# Todos empiezan con /api/v1.
+
+# 
+
+# \- Auth: POST /auth/login, POST /auth/registro, POST /auth/renovar
+
+# \- Productos: GET, POST, PUT y DELETE en /productos
+
+# \- Categorias: GET en /categorias
+
+# \- Ordenes: GET, POST, PUT y DELETE en /ordenes
+
+# \- Usuarios: GET, POST, PUT y DELETE en /usuarios
+
+# 
+
+# La documentación completa está en Swagger: http://localhost:8080/swagger-ui/index.html
+
+# 
+
+# \## Roles
+
+# 
+
+# \- Cliente: puede registrarse, ver la tienda y comprar.
+
+# \- Vendedor: puede ver productos y órdenes.
+
+# \- Administrador: puede todo, incluyendo crear, editar y eliminar productos, órdenes y usuarios.
+
+# 
+
+# Las reglas están en config/SecurityConfig.java.
+
+# 
+
+# \## Validaciones
+
+# 
+
+# Las reglas del negocio están en util/Validaciones.java y en los servicios:
+
+# 
+
+# \- RUN válido con dígito verificador, sin puntos ni guion.
+
+# \- Correo solo con @duoc.cl, @profesor.duoc.cl o @gmail.com.
+
+# \- Contraseña de 4 a 10 caracteres.
+
+# \- Precio con decimales, pero nunca negativo.
+
+# \- Stock y stock crítico enteros.
+
+# \- La fecha de nacimiento no puede ser futura.
+
+# 
+
+# \## Pruebas
+
+# 
+
+# En IntelliJ: clic derecho sobre la carpeta tienda dentro de src/test/java y elegir Run. Son 19 pruebas de órdenes, productos, usuarios, JWT y validaciones.
+
+# 
+
+# \## Carpetas
+
+# 
+
+# \- controller: recibe las peticiones HTTP.
+
+# \- service: aplica las reglas del negocio.
+
+# \- repository: guarda y busca en la base de datos.
+
+# \- model: define las tablas.
+
+# \- dto: datos que llegan desde el frontend.
+
+# \- security: JWT y filtro de autenticación.
+
+# \- config: seguridad, Swagger y datos de prueba.
+
+# \- util: validaciones.
+
